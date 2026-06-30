@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ache AI</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#111827;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+#app{
+    width:90%;
+    max-width:700px;
+    height:90vh;
+    background:#1f2937;
+    border-radius:15px;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    box-shadow:0 0 20px rgba(0,0,0,.5);
+}
+
+header{
+    background:#2563eb;
+    padding:15px;
+    text-align:center;
+    font-size:24px;
+    font-weight:bold;
+}
+
+#chat{
+    flex:1;
+    overflow-y:auto;
+    padding:15px;
+}
+
+.msg{
+    margin:10px 0;
+    padding:10px;
+    border-radius:10px;
+    max-width:80%;
+}
+
+.user{
+    background:#3b82f6;
+    margin-left:auto;
+}
+
+.bot{
+    background:#374151;
+}
+
+footer{
+    display:flex;
+    padding:10px;
+    background:#111827;
+}
+
+input{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+}
+
+button{
+    margin-left:10px;
+    padding:12px 20px;
+    border:none;
+    background:#2563eb;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+</style>
+
+</head>
+<body>
+
+<div id="app">
+
+<header>Ache AI</header>
+
+<div id="chat"></div>
+
+<footer>
+<input id="input" placeholder="Ask Ache something...">
+<button onclick="send()">Send</button>
+</footer>
+
+</div>
+
+<script>
+
+const chat=document.getElementById("chat");
+const input=document.getElementById("input");
+
+load();
+
+function add(text,type){
+
+const div=document.createElement("div");
+div.className="msg "+type;
+div.textContent=text;
+
+chat.appendChild(div);
+
+chat.scrollTop=chat.scrollHeight;
+
+save();
+
+}
+
+function botReply(message){
+
+message=message.toLowerCase();
+
+if(message.includes("hello")||message.includes("hi"))
+return "Hello! I'm Ache.";
+
+if(message.includes("name"))
+return "My name is Ache.";
+
+if(message.includes("time"))
+return "The current time is "+new Date().toLocaleTimeString();
+
+if(message.includes("date"))
+return "Today's date is "+new Date().toLocaleDateString();
+
+if(message.includes("joke"))
+return "Why did the programmer quit? Because they didn't get arrays.";
+
+if(message.includes("weather"))
+return "I can't check live weather yet.";
+
+if(message.includes("how are you"))
+return "I'm doing great!";
+
+if(message.includes("bye"))
+return "Goodbye!";
+
+return "I'm still learning. Try asking something else.";
+
+}
+
+function send(){
+
+const text=input.value.trim();
+
+if(text==="") return;
+
+add(text,"user");
+
+input.value="";
+
+setTimeout(()=>{
+
+add(botReply(text),"bot");
+
+},500);
+
+}
+
+input.addEventListener("keypress",e=>{
+
+if(e.key==="Enter") send();
+
+});
+
+function save(){
+
+localStorage.setItem("acheChat",chat.innerHTML);
+
+}
+
+function load(){
+
+const data=localStorage.getItem("acheChat");
+
+if(data){
+
+chat.innerHTML=data;
+
+}else{
+
+add("Hello! I am Ache. Ask me anything!","bot");
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
